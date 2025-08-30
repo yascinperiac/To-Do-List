@@ -1,0 +1,428 @@
+/* ===== Reset & Base ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body{
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center; 
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #1a1a1a;
+  padding: 40px 16px;
+}
+
+/* ===== Container ===== */
+.container{
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ===== Titre ===== */
+h1{
+  margin-bottom: 24px;
+  font-size: 30px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #1e293b;
+  text-align: center;
+  border-bottom: 3px solid #334155; /* gris-bleu acier */
+  padding-bottom: 10px;
+}
+
+/* ===== Barre d’ajout ===== */
+.champs{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input[type="text"]{
+  flex: 1;
+  max-width: 420px;
+  height: 50px;
+  padding: 12px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #1a1a1a;
+  font-size: 16px;
+  font-weight: 500;
+  transition: border-color .2s, box-shadow .2s;
+}
+input[type="text"]::placeholder{ color: #94a3b8; }
+input[type="text"]:focus{
+  outline: none;
+  border-color: #334155;
+  box-shadow: 0 0 0 3px rgba(51,65,85,.25);
+}
+
+/* ===== Bouton générique ===== */
+button{
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  line-height: 0;
+  transition: transform .2s;
+}
+button:hover{ transform: scale(1.08); }
+button:focus-visible{
+  outline: 2px solid #334155;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ===== Liste ===== */
+ul{
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+ul li{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 5px solid #334155;
+  box-shadow: 0 3px 6px rgba(0,0,0,.08);
+  transition: transform .15s ease;
+}
+ul li:hover{ transform: translateX(4px); }
+
+/* Texte de tâche */
+.task-text{
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.4;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Checkbox */
+.task-check{
+  margin-right: 10px;
+  accent-color: #22C55E; /* vert motivant */
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== Icônes ===== */
+ion-icon{ 
+  font-size: 20px;
+  color: #f1f5f9;
+}
+
+/* Boutons uniformes (modifier/supprimer) */
+.delete ion-icon,
+.modify ion-icon{
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #334155; /* gris acier */
+  box-shadow: 0 2px 5px rgba(0,0,0,.15);
+  user-select: none;
+}
+.delete ion-icon:hover,
+.modify ion-icon:hover{
+  background: #1e293b; /* bleu-noir profond */
+}
+
+/* ===== Tâche terminée ===== */
+.completed .task-text{
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+.completed{ border-left-color: #cbd5e1; }
+.completed ion-icon{ opacity: .5; }
+
+/* ===== Toolbar (filtres + stats + thème) ===== */
+.toolbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 6px;
+}
+
+.filters{
+  display: inline-flex;
+  gap: 8px;
+  background: #e9eef5;
+  border: 1px solid #d7dee8;
+  padding: 6px;
+  border-radius: 10px;
+}
+.filter-btn{
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.filter-btn:hover{ background: #dce4ef; }
+.filter-btn.is-active{
+  background: #334155;
+  color: #f1f5f9;
+}
+
+/* Stats + Theme */
+.stats{ display: inline-flex; align-items: center; gap: 10px; }
+
+.badge{
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #e9eef5;
+  color: #334155;
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px solid #d7dee8;
+}
+.badge.success{
+  background: #E8FAF0;
+  color: #16A34A;
+  border-color: #bbf7d0;
+}
+
+.theme-toggle{
+  background: #e9eef5;
+  border: 1px solid #d7dee8;
+  border-radius: 10px;
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: transform .15s, background .2s;
+}
+.theme-toggle:hover{ transform: translateY(-1px); }
+.theme-toggle ion-icon{ color: #334155; font-size: 20px; }
+
+/* ===== Progression ===== */
+.progress-wrap{
+  width: 100%;
+  margin: 16px auto;
+  display: grid;
+  gap: 12px;
+}
+
+.progress-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: #334155;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Barre (VERT motivant) */
+.progress{
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill{
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10B981, #22C55E); /* émeraude -> lime */
+  border-radius: 999px;
+  transition: width .25s ease;
+}
+
+/* Cercle via conic-gradient (VERT) */
+.progress-circle{
+  --p: 100;  /* 0-100 */
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background:
+    conic-gradient(#10B981 calc(var(--p)*1%), #e2e8f0 0);
+  display: grid;
+  place-items: center;
+  font: 700 18px/1 Arial, sans-serif;
+  color: #10B981; /* teinte du libellé */
+}
+.progress-circle::after{
+  content: attr(data-p)"%";
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #f7f7f9;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #10B981;
+}
+
+/* ===== Actions avancées ===== */
+.pro-actions{ display:inline-flex; gap:8px; }
+.btn-sm{
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #eef2f6;
+  color: #334155;
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .1s;
+}
+.btn-sm:hover{ background:#e3e9f1; transform: translateY(-1px); }
+
+/* ===== Dashboard ===== */
+.stats-panel{ 
+  margin: 14px 0 6px; 
+  background:#fff; 
+  border:1px solid #e5e7eb; 
+  border-radius:12px; 
+  padding:14px; 
+  box-shadow:0 3px 6px rgba(0,0,0,.06);
+}
+.stats-cards{
+  display:grid; 
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap:10px; 
+  margin-bottom:12px;
+}
+.card{ 
+  background:#f8fafc; 
+  border:1px solid #e5e7eb; 
+  border-radius:10px; 
+  padding:10px; 
+  text-align:center;
+}
+.card .label{ font-size:12px; color:#64748b; text-transform:uppercase; letter-spacing:.5px; }
+.card .value{ font-size:22px; font-weight:800; color:#1e293b; }
+
+/* ===== Thème sombre (overrides) ===== */
+body.dark{
+  background: #0f141b;
+  color: #e5e7eb;
+}
+body.dark h1{
+  color: #e5e7eb;
+  border-bottom-color: #475569;
+}
+body.dark .filters{
+  background: #192230;
+  border-color: #253044;
+}
+body.dark .filter-btn{ color: #cbd5e1; }
+body.dark .filter-btn:hover{ background: #233147; }
+body.dark .filter-btn.is-active{
+  background: #334155;
+  color: #e2e8f0;
+}
+body.dark .badge{
+  background: #192230;
+  color: #e2e8f0;
+  border-color: #253044;
+}
+body.dark .badge.success{
+  background: #032c1b;
+  color: #22C55E;
+  border-color: #065f46;
+}
+body.dark .theme-toggle{
+  background: #192230;
+  border-color: #253044;
+}
+body.dark .theme-toggle ion-icon{ color: #e2e8f0; }
+
+body.dark ul li{
+  background: #151c24;
+  border-left-color: #334155;
+  box-shadow: 0 3px 6px rgba(0,0,0,.4);
+}
+body.dark .task-text{ color: #e5e7eb; }
+body.dark .completed .task-text{ color: #9aa7b8; }
+
+body.dark input[type="text"]{
+  background: #0f141b;
+  color: #e5e7eb;
+  border-color: #2c394c;
+}
+body.dark input[type="text"]::placeholder{ color:#778499; }
+body.dark input[type="text"]:focus{
+  border-color: #475569;
+  box-shadow: 0 0 0 3px rgba(71,85,105,.35);
+}
+
+/* Progression (dark) → VERT aussi */
+body.dark .progress{ background: #233044; }
+body.dark .progress-fill{
+  background: linear-gradient(90deg, #10B981, #22C55E);
+}
+body.dark .progress-circle{
+  background: conic-gradient(#10B981 calc(var(--p)*1%), #1b2636 0);
+  color: #e5e7eb;
+}
+body.dark .progress-circle::after{
+  background: #0f141b;
+  color: #22C55E;
+}
+
+/* Icônes (boutons uniformes existants) */
+body.dark .delete ion-icon,
+body.dark .modify ion-icon{
+  background: #334155;
+}
+body.dark .delete ion-icon:hover,
+body.dark .modify ion-icon:hover{
+  background: #243041;
+}
+
+/* ===== Accessibilité / Motion ===== */
+@media (prefers-reduced-motion: reduce){
+  .progress-fill{ transition: none; }
+  button{ transition: none; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 520px){
+  .toolbar{
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .stats{
+    justify-content: space-between;
+  }
+}
+
+/* ===== Succès 100% : animation du badge ===== */
+@keyframes successPulse {
+  0%   { transform: scale(1);     box-shadow: 0 0 0 0 rgba(34,197,94,.0); }
+  40%  { transform: scale(1.06);  box-shadow: 0 0 0 6px rgba(34,197,94,.25); }
+  100% { transform: scale(1);     box-shadow: 0 0 0 0 rgba(34,197,94,.0); }
+}
+.badge.pulse {
+  animation: successPulse .6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .badge.pulse { animation: none; }
+}

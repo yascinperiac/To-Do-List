@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>To Do List</h1>
+
+    <div class="container">
+      <!-- Barre d’ajout -->
+      <div class="champs">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Ajouter une tâche"
+          autocomplete="off"
+          aria-label="Saisir une tâche"
+        />
+        <button onclick="addTask()" aria-label="Ajouter une tâche">
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </button>
+      </div>
+
+      <!-- Toolbar : filtres + compteur + thème + actions pro -->
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="Filtres">
+          <button class="filter-btn is-active" data-filter="all" aria-selected="true">Toutes</button>
+          <button class="filter-btn" data-filter="active" aria-selected="false">Actives</button>
+          <button class="filter-btn" data-filter="completed" aria-selected="false">Terminées</button>
+        </div>
+
+        <div class="stats">
+          <span id="taskCounter" class="badge">0 restante / 0</span>
+          <button id="themeToggle" class="theme-toggle" aria-label="Changer de thème">
+            <ion-icon name="moon-outline"></ion-icon>
+          </button>
+        </div>
+
+        <div class="pro-actions">
+          <button id="exportCsv" class="btn-sm" aria-label="Exporter en CSV">CSV</button>
+          <button id="exportJson" class="btn-sm" aria-label="Exporter en JSON">JSON</button>
+          <button id="clearCompleted" class="btn-sm" aria-label="Supprimer terminées">Purger ✓</button>
+          <button id="toggleStats" class="btn-sm" aria-label="Afficher les stats">Stats</button>
+        </div>
+      </div>
+
+      <!-- Indicateur de progression -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <strong>Progression</strong>
+          <span id="progressText">100%</span>
+        </div>
+
+        <!-- Barre -->
+        <div class="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Cercle -->
+        <div
+          class="progress-circle"
+          id="progressCircle"
+          aria-label="Progression"
+          data-p="100"
+        ></div>
+      </div>
+
+      <!-- Dashboard -->
+      <section id="statsPanel" class="stats-panel" hidden>
+        <div class="stats-cards">
+          <div class="card">
+            <div class="label">Créées aujourd’hui</div>
+            <div class="value" id="createdToday">0</div>
+          </div>
+          <div class="card">
+            <div class="label">Terminées aujourd’hui</div>
+            <div class="value" id="completedToday">0</div>
+          </div>
+          <div class="card">
+            <div class="label">Terminées (7 jours)</div>
+            <div class="value" id="completed7d">0</div>
+          </div>
+        </div>
+
+        <!-- Graph hebdo -->
+        <canvas id="weeklyChart" height="120" aria-label="Terminaisons sur 7 jours"></canvas>
+      </section>
+
+      <!-- Liste des tâches -->
+      <ul id="taskList"></ul>
+    </div>
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- Chart.js pour le graphe -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Ton JS -->
+    <script src="javascript.js"></script>
+  </body>
+</html>
